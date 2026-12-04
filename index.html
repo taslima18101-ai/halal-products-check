@@ -254,6 +254,7 @@
       const hard=[], unclear=[], safe=[];
       for(const rule of STRONG){for(const term of rule.terms){const re=new RegExp('(^|[^a-z0-9])'+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)','i');if(re.test(src)){hard.push(rule);break;}}}
       for(const rule of UNCERTAIN){for(const term of rule.terms){const re=new RegExp('(^|[^a-z0-9])'+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)','i');if(re.test(src)){unclear.push(rule);break;}}}
+      for(const rule of SAFE_GUIDE){for(const term of rule.terms){const re=new RegExp('(^|[^a-z0-9])'+term.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\      const uniqueHard=[...new Map(hard.map(x=>[x.name,x])).values()];')+'([^a-z0-9]|$)','i');if(re.test(src)){safe.push(rule);break;}}}
       const uniqueHard=[...new Map(hard.map(x=>[x.name,x])).values()];
       const uniqueUnclear=[...new Map(unclear.map(x=>[x.name,x])).values()];
       const uniqueSafe=[...new Map(safe.map(x=>[x.name,x])).values()];
