@@ -48,6 +48,28 @@
     @media(max-width:700px){.nav-note{display:none}.nav-tools{gap:6px}.tool-btn{padding:8px}.theme-dock{margin-bottom:16px}.hero-characters{height:82px;width:290px}.hero-characters .person{transform:scale(.8);transform-origin:bottom}.designer-credit{font-size:36px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
+
+    /* 3D playful premium experience */
+    .hero-art{perspective:1100px;transform-style:preserve-3d}
+    .halo{transform:rotateX(14deg) rotateY(-12deg);box-shadow:inset 0 0 38px var(--glow),0 18px 45px rgba(25,70,48,.08);animation:haloSpin 24s linear infinite}
+    @keyframes haloSpin{to{transform:rotateX(14deg) rotateY(-12deg) rotateZ(360deg)}}
+    .product-card{transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;animation:cardFloat3d 5s ease-in-out infinite}
+    @keyframes cardFloat3d{0%,100%{transform:translateY(0) rotateX(5deg) rotateY(-13deg) rotateZ(-5deg)}50%{transform:translateY(-15px) rotateX(-4deg) rotateY(12deg) rotateZ(-2deg)}}
+    .product-card:after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.8);border-radius:17px;transform:translateZ(8px);pointer-events:none}
+    .hero-characters .person{filter:drop-shadow(0 12px 9px rgba(22,55,38,.18));transform-style:preserve-3d}
+    .hero-characters .person.left{animation:character3d 3.1s ease-in-out infinite}
+    .hero-characters .person.right{animation:character3d 3.5s ease-in-out infinite reverse}
+    @keyframes character3d{0%,100%{translate:0 0;rotateY(-7deg) rotateZ(-1deg)}50%{translate:0 -11px;rotateY(9deg) rotateZ(2deg)}}
+    .guide-panel{margin:24px 0;padding:22px;border-radius:24px;background:linear-gradient(145deg,var(--paper),color-mix(in srgb,var(--accent) 7%,var(--paper)));border:1px solid var(--line);box-shadow:0 22px 60px var(--glow);transform-style:preserve-3d}
+    .guide-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.guide-head h2{margin:0;color:var(--ink);font-size:22px}.guide-head p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.6;max-width:680px}
+    .guide-search{width:100%;margin:17px 0 12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);outline:none}
+    .tier-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}.tier-pill{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:12px;color:var(--ink)}.tier-pill b{display:block;margin-bottom:4px}.tier-pill.high{border-color:#8ab99a}.tier-pill.medium{border-color:#d5b36c}.tier-pill.low{border-color:#d59b94}
+    .guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.guide-item{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:0 8px 24px rgba(15,45,30,.04);transition:transform .25s,box-shadow .25s;transform-style:preserve-3d}.guide-item:hover{transform:translateY(-4px) rotateX(2deg);box-shadow:0 16px 32px var(--glow)}.guide-item b{display:block;color:var(--ink);font-size:13px}.guide-item p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.6}.guide-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.tier-tag{font-size:10px;font-weight:800;border-radius:999px;padding:5px 8px;background:#e7f2e9;color:#256247}.tier-tag.medium{background:#faf0da;color:#98641b}.tier-tag.low{background:#f8e9e6;color:#9b3e35}
+    .finding.safe .finding-dot{background:#43845d}.finding.safe{background:linear-gradient(90deg,rgba(65,132,93,.07),transparent);border-radius:10px;padding-left:9px}
+    body[data-theme="dark"] .guide-item,body[data-theme="dark"] .tier-pill{background:#14271f}body[data-theme="dark"] .tier-tag{background:#1e4932;color:#bce8c8}body[data-theme="dark"] .tier-tag.medium{background:#493b20;color:#f0d79a}body[data-theme="dark"] .tier-tag.low{background:#4a2926;color:#f0b4aa}
+    @media(max-width:620px){.guide-panel{padding:16px;margin:18px 0}.guide-list{grid-template-columns:1fr}.tier-legend{grid-template-columns:1fr}.guide-head h2{font-size:19px}}
+    @media(prefers-reduced-motion:reduce){.halo,.product-card,.hero-characters .person{animation:none!important}}
+
   </style>
 </head>
 <body>
@@ -83,6 +105,13 @@
 
   <main class="main shell">
     <div class="theme-dock" aria-label="Choose website colour theme"><strong>THEME COLOURS</strong><button class="swatch" data-accent-choice="forest" style="background:#1d7655" aria-label="Emerald theme" aria-pressed="true"></button><button class="swatch" data-accent-choice="ocean" style="background:#2479a8" aria-label="Ocean theme" aria-pressed="false"></button><button class="swatch" data-accent-choice="violet" style="background:#7652a8" aria-label="Violet theme" aria-pressed="false"></button><button class="swatch" data-accent-choice="rose" style="background:#b34f73" aria-label="Rose theme" aria-pressed="false"></button><button class="swatch" data-accent-choice="gold" style="background:#a87925" aria-label="Gold theme" aria-pressed="false"></button><button class="swatch" data-accent-choice="teal" style="background:#168b82" aria-label="Teal theme" aria-pressed="false"></button></div>
+
+    <section class="guide-panel" aria-labelledby="guideTitle">
+      <div class="guide-head"><div><h2 id="guideTitle" data-en="Ingredient guide · 3 confidence levels" data-bn="ইনগ্রিডিয়েন্ট গাইড · ৩টি নিশ্চিততার স্তর">ইনগ্রিডিয়েন্ট গাইড · ৩টি নিশ্চিততার স্তর</h2><p data-en="Search common ingredients and see their screening level. This is a reference guide, not a halal certificate or fatwa." data-bn="পরিচিত উপাদান খুঁজে তাদের যাচাইয়ের স্তর দেখুন। এটি তথ্যসূত্র—হালাল সনদ বা ফতোয়া নয়।">পরিচিত উপাদান খুঁজে তাদের যাচাইয়ের স্তর দেখুন। এটি তথ্যসূত্র—হালাল সনদ বা ফতোয়া নয়।</p></div></div>
+      <input id="guideSearch" class="guide-search" type="search" placeholder="উপাদানের নাম লিখে খুঁজুন / Search ingredient..." aria-label="Search ingredients">
+      <div class="tier-legend"><div class="tier-pill high"><b>LEVEL 3 · HIGH</b><span data-en="Strong evidence / usually clear" data-bn="শক্ত প্রমাণ / সাধারণত স্পষ্ট">শক্ত প্রমাণ / সাধারণত স্পষ্ট</span></div><div class="tier-pill medium"><b>LEVEL 2 · MEDIUM</b><span data-en="Source or process must be checked" data-bn="উৎস বা প্রক্রিয়া যাচাই করতে হবে">উৎস বা প্রক্রিয়া যাচাই করতে হবে</span></div><div class="tier-pill low"><b>LEVEL 1 · LOW</b><span data-en="Insufficient information / uncertain" data-bn="তথ্য অপর্যাপ্ত / অনিশ্চিত">তথ্য অপর্যাপ্ত / অনিশ্চিত</span></div></div>
+      <div id="guideList" class="guide-list" aria-live="polite"></div>
+    </section>
     <div class="section-head">
       <div><h2 data-en="Check a product" data-bn="পণ্য যাচাই করুন">পণ্য যাচাই করুন</h2><p data-en="Choose a scan method to get started." data-bn="শুরু করতে নিচের যেকোনো একটি পদ্ধতি বেছে নিন।">শুরু করতে নিচের যেকোনো একটি পদ্ধতি বেছে নিন।</p></div>
     </div>
@@ -174,12 +203,45 @@
       {terms:['whey','whey powder','whey protein','cheese culture'],name:'Whey / cheese processing',bn:'হুই / চিজ-প্রসেসিং উপাদান',why:'The coagulant or processing enzyme may need checking depending on how it was made.',whyBn:'তৈরির সময় ব্যবহৃত জমাট বাঁধানোর উপাদান বা এনজাইমের উৎস যাচাই করা দরকার হতে পারে।'},
       {terms:['ethanol','ethyl alcohol','alcohol','alcohol-based flavour'],name:'Alcohol / ethanol (context needed)',bn:'অ্যালকোহল / ইথানল (প্রসঙ্গ যাচাই দরকার)',why:'The ingredient name alone does not establish its amount, source, purpose or ruling. Verify with a trusted authority.',whyBn:'শুধু নাম দেখে পরিমাণ, উৎস, ব্যবহার বা শরয়ি বিধান নিশ্চিত হয় না। বিশ্বস্ত কর্তৃপক্ষের কাছে যাচাই করুন।'}
     ];
+
+    const SAFE_GUIDE = [
+      {terms:['water','পানি','জল'],name:'Water',bn:'পানি',why:'Plain water is a mineral substance and is generally halal.',whyBn:'সাধারণ পানি খনিজ পদার্থ; সাধারণভাবে হালাল।'},
+      {terms:['salt','sodium chloride','লবণ'],name:'Salt / sodium chloride',bn:'লবণ / সোডিয়াম ক্লোরাইড',why:'Mineral salt is generally halal when pure and uncontaminated.',whyBn:'বিশুদ্ধ ও দূষণমুক্ত খনিজ লবণ সাধারণভাবে হালাল।'},
+      {terms:['sugar','sucrose','চিনি'],name:'Sugar / sucrose',bn:'চিনি / সুক্রোজ',why:'Ordinary sugar is generally plant-derived; processing aids should be checked if there is a specific concern.',whyBn:'সাধারণ চিনি উদ্ভিদজাত; বিশেষ সন্দেহ থাকলে প্রক্রিয়াজাতকরণের সহায়ক উপাদান যাচাই করুন।'},
+      {terms:['rice','rice flour','চাল','চালের গুঁড়া'],name:'Rice / rice flour',bn:'চাল / চালের গুঁড়া',why:'Plain rice and rice flour are plant-based and generally halal.',whyBn:'সাধারণ চাল ও চালের গুঁড়া উদ্ভিদজাত এবং সাধারণভাবে হালাল।'},
+      {terms:['wheat flour','flour','গমের আটা','ময়দা','ময়দা'],name:'Wheat flour',bn:'গমের আটা / ময়দা',why:'Plain wheat flour is plant-based; check added improvers or enzymes in processed mixes.',whyBn:'সাধারণ আটা উদ্ভিদজাত; মিশ্রণে বাড়তি ইমপ্রুভার বা এনজাইম থাকলে যাচাই করুন।'},
+      {terms:['vegetable oil','sunflower oil','olive oil','soybean oil','canola oil','উদ্ভিজ্জ তেল','সূর্যমুখী তেল','অলিভ অয়েল'],name:'Vegetable oils',bn:'উদ্ভিজ্জ তেল',why:'Named plant oils are generally halal when pure and not cross-contaminated.',whyBn:'নির্দিষ্ট উদ্ভিজ্জ তেল বিশুদ্ধ ও দূষণমুক্ত হলে সাধারণভাবে হালাল।'},
+      {terms:['fruit','apple','banana','mango','ফল','আপেল','কলা','আম'],name:'Fresh fruits',bn:'তাজা ফল',why:'Plain fresh fruit is generally halal; coatings, flavourings or processing additives need separate review.',whyBn:'সাধারণ তাজা ফল সাধারণভাবে হালাল; প্রলেপ, ফ্লেভারিং বা প্রক্রিয়াজাত সংযোজন আলাদা করে দেখুন।'},
+      {terms:['vegetable','potato','carrot','onion','সবজি','আলু','গাজর','পেঁয়াজ'],name:'Fresh vegetables',bn:'তাজা সবজি',why:'Plain fresh vegetables are generally halal.',whyBn:'সাধারণ তাজা সবজি সাধারণভাবে হালাল।'},
+      {terms:['spices','black pepper','turmeric','cumin','coriander','মসলা','গোলমরিচ','হলুদ','জিরা','ধনিয়া'],name:'Plain herbs and spices',bn:'সাধারণ মসলা ও ভেষজ',why:'Pure plant spices are generally halal; blended seasonings may contain carriers or flavourings.',whyBn:'বিশুদ্ধ উদ্ভিজ্জ মসলা সাধারণভাবে হালাল; মিশ্র মসলায় ক্যারিয়ার বা ফ্লেভারিং থাকতে পারে।'},
+      {terms:['pectin','e440','পেকটিন'],name:'Pectin / E440',bn:'পেকটিন / E440',why:'Pectin is commonly extracted from fruit and is generally halal.',whyBn:'পেকটিন সাধারণত ফল থেকে পাওয়া যায় এবং সাধারণভাবে হালাল।'},
+      {terms:['agar','agar-agar','e406','আগার','আগার আগার'],name:'Agar / E406',bn:'আগার / E406',why:'Agar is seaweed-derived and generally halal.',whyBn:'আগার সামুদ্রিক শৈবাল থেকে পাওয়া যায় এবং সাধারণভাবে হালাল।'},
+      {terms:['cellulose','e460','সেলুলোজ'],name:'Cellulose / E460',bn:'সেলুলোজ / E460',why:'Food-grade cellulose is plant-derived and generally halal.',whyBn:'খাদ্যমানের সেলুলোজ উদ্ভিদজাত এবং সাধারণভাবে হালাল।'},
+      {terms:['soy lecithin','sunflower lecithin','e322','সয়া লেসিথিন','সয়াবিন লেসিথিন'],name:'Soy / sunflower lecithin',bn:'সয়া / সূর্যমুখী লেসিথিন',why:'When explicitly identified as soy or sunflower, it is plant-derived and generally halal.',whyBn:'সয়া বা সূর্যমুখী উৎস স্পষ্টভাবে লেখা থাকলে এটি উদ্ভিজ্জ এবং সাধারণভাবে হালাল।'},
+      {terms:['citric acid','e330','সাইট্রিক অ্যাসিড'],name:'Citric acid / E330',bn:'সাইট্রিক অ্যাসিড / E330',why:'Commercial citric acid is commonly produced by fermentation; verify processing aids only where needed.',whyBn:'বাণিজ্যিক সাইট্রিক অ্যাসিড সাধারণত ফারমেন্টেশনে তৈরি হয়; প্রয়োজন হলে উৎপাদন সহায়ক উপাদান যাচাই করুন।'},
+      {terms:['sodium bicarbonate','baking soda','e500','বেকিং সোডা'],name:'Baking soda / E500',bn:'বেকিং সোডা / E500',why:'A mineral leavening agent and generally halal when food grade.',whyBn:'এটি খনিজজাত ফোলানোর উপাদান; খাদ্যমানের হলে সাধারণভাবে হালাল।'}
+    ];
+    const GUIDE_ITEMS = [
+      ...STRONG.map(x=>({...x,level:3,kind:'haram',levelLabel:'HIGH · strong non-halal indicator'})),
+      ...UNCERTAIN.map(x=>({...x,level:2,kind:'check',levelLabel:'MEDIUM · source/process check'})),
+      ...SAFE_GUIDE.map(x=>({...x,level:3,kind:'usually',levelLabel:'HIGH · generally halal source'})),
+      {terms:['unknown flavour','natural flavour','flavouring','aroma','flavor','প্রাকৃতিক ফ্লেভার','ফ্লেভারিং'],name:'Flavouring / natural flavour',bn:'ফ্লেভারিং / ন্যাচারাল ফ্লেভার',level:1,kind:'low',levelLabel:'LOW · details not disclosed',why:'The source and carrier may vary; request full composition and certification.',whyBn:'উৎস ও ক্যারিয়ার ভিন্ন হতে পারে; সম্পূর্ণ উপাদান ও সনদ যাচাই করুন।'}
+    ];
+    function renderGuide(query=''){
+      const host=$('guideList');if(!host)return;host.innerHTML='';const q=query.toLowerCase().trim();
+      const matches=GUIDE_ITEMS.filter(x=>!q||[x.name,x.bn,...x.terms].join(' ').toLowerCase().includes(q));
+      matches.forEach(x=>{const card=document.createElement('article');card.className='guide-item';const level=x.level===3?'LEVEL 3 · HIGH':x.level===2?'LEVEL 2 · MEDIUM':'LEVEL 1 · LOW';const tag=x.level===2?'medium':x.level===1?'low':'';const name=currentLang==='bn'?(x.bn||x.name):x.name;const why=currentLang==='bn'?(x.whyBn||x.why):x.why;card.innerHTML='<div class="guide-meta"><span class="tier-tag '+tag+'">'+level+'</span><span class="tier-tag '+tag+'">'+(x.kind==='haram'?'NON-HALAL':x.kind==='usually'?'USUALLY HALAL':x.kind==='low'?'UNCERTAIN':'VERIFY')+'</span></div><b></b><p></p>';card.querySelector('b').textContent=name;card.querySelector('p').textContent=why;host.appendChild(card);});
+      if(!matches.length){const empty=document.createElement('p');empty.textContent=t('এই নামে কোনো উপাদান পাওয়া যায়নি। বানান পরিবর্তন করে খুঁজুন।','No ingredient found. Try another spelling.');host.appendChild(empty);}
+    }
+
     function t(bn,en){return currentLang==='bn'?bn:en;}
     function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600)}
     function setLoading(on, text){$('loading').style.display=on?'flex':'none';if(text)$('loadingText').textContent=text;}
     function setLanguage(lang){currentLang=lang;document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-bn]').forEach(el=>{const val=el.dataset[lang];if(el.tagName==='H1')el.innerHTML=val;else el.textContent=val;});$('langBtn').textContent=lang==='bn'?'বাংলা / EN':'EN / বাংলা';if(lastResult)renderResult(lastResult);}
 
     $('langBtn').addEventListener('click',()=>setLanguage(currentLang==='bn'?'en':'bn'));
+    $('guideSearch').addEventListener('input',e=>renderGuide(e.target.value));
+    renderGuide();
     const savedMode=localStorage.getItem('hpc-mode')||'light';document.body.dataset.theme=savedMode;
     const savedAccent=localStorage.getItem('hpc-accent')||'forest';document.body.dataset.accent=savedAccent;
     function updateModeLabel(){const dark=document.body.dataset.theme==='dark';$('modeLabel').textContent=dark?'Light':'Dark';$('modeBtn').firstChild.textContent=dark?'☀ ':'☾ ';}
@@ -189,14 +251,15 @@
 
     function analyzeIngredients(text){
       const src=(text||'').toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ');
-      const hard=[], unclear=[];
+      const hard=[], unclear=[], safe=[];
       for(const rule of STRONG){for(const term of rule.terms){const re=new RegExp('(^|[^a-z0-9])'+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)','i');if(re.test(src)){hard.push(rule);break;}}}
       for(const rule of UNCERTAIN){for(const term of rule.terms){const re=new RegExp('(^|[^a-z0-9])'+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)','i');if(re.test(src)){unclear.push(rule);break;}}}
       const uniqueHard=[...new Map(hard.map(x=>[x.name,x])).values()];
       const uniqueUnclear=[...new Map(unclear.map(x=>[x.name,x])).values()];
+      const uniqueSafe=[...new Map(safe.map(x=>[x.name,x])).values()];
       let status='green';
       if(uniqueHard.length)status='red';else if(uniqueUnclear.length||!src.trim())status='amber';
-      return {status,hard:uniqueHard,unclear:uniqueUnclear,ingredientText:text||'',checkedAt:new Date().toISOString()};
+      return {status,hard:uniqueHard,unclear:uniqueUnclear,safe:uniqueSafe,ingredientText:text||'',checkedAt:new Date().toISOString()};
     }
     function renderResult(data){
       lastResult=data;const status=data.status||'amber';const box=$('statusBox');box.className='result-status '+status;$('statusIcon').innerHTML=icons[status];
@@ -205,9 +268,9 @@
       $('statusTitle').textContent=title;$('statusText').textContent=desc;
       const findings=$('findings');findings.innerHTML='';
       if(data.product?.halalLabel){const badge=document.createElement('div');badge.className='finding';badge.innerHTML='<div class="finding-dot" style="background:#43845d"></div><div><b></b><p></p></div>';badge.querySelector('b').textContent=t('ডাটাবেসে “Halal” লেবেল তালিকাভুক্ত','A “Halal” label is listed in the database');badge.querySelector('p').textContent=t('এটি কমিউনিটি-ডাটাবেসের লেবেল; বৈধ সনদ বা সার্টিফায়ারের পরিচয় যাচাই করা হয়নি।','This is a community-database label; certificate validity and certifier identity have not been verified.');findings.appendChild(badge);}
-      const list=[...data.hard.map(x=>({...x,type:'strong'})),...data.unclear.map(x=>({...x,type:'unclear'}))];
+      const list=[...data.hard.map(x=>({...x,type:'strong'})),...data.unclear.map(x=>({...x,type:'unclear'})),...(data.safe||[]).map(x=>({...x,type:'safe'}))];
       if(!list.length){const d=document.createElement('div');d.className='finding';d.innerHTML='<div class="finding-dot" style="background:#43845d"></div><div><b>'+t('তালিকাভুক্ত সন্দেহজনক উপাদান মেলেনি','No listed warning ingredient matched')+'</b><p>'+t('তবে অসম্পূর্ণ লেবেল, অজানা উৎস, উৎপাদন-পদ্ধতি বা অঘোষিত ক্রস-কন্টাক্ট যাচাই করা হয়নি।','However, incomplete labelling, unknown sources, processing methods or undeclared cross-contact have not been verified.')+'</p></div>';findings.appendChild(d);}
-      list.forEach(x=>{const d=document.createElement('div');d.className='finding '+(x.type==='strong'?'strong':'');const name=currentLang==='bn'?(x.bn||x.name):x.name;const why=currentLang==='bn'?(x.whyBn||x.why):x.why;d.innerHTML='<div class="finding-dot"></div><div><b></b><p></p></div>';d.querySelector('b').textContent=name;d.querySelector('p').textContent=why;findings.appendChild(d);});
+      list.forEach(x=>{const d=document.createElement('div');d.className='finding '+(x.type==='strong'?'strong':x.type==='safe'?'safe':'');const name=currentLang==='bn'?(x.bn||x.name):x.name;const why=currentLang==='bn'?(x.whyBn||x.why):x.why;d.innerHTML='<div class="finding-dot"></div><div><b></b><p></p></div>';d.querySelector('b').textContent=name;d.querySelector('p').textContent=why;findings.appendChild(d);});
       $('ingredientText').value=data.ingredientText||'';
       if(data.product){$('productMeta').classList.remove('hidden');$('productName').textContent=data.product.name||t('নাম পাওয়া যায়নি','Product name unavailable');$('productBrand').textContent=[data.product.brand,data.product.code?'Barcode: '+data.product.code:''].filter(Boolean).join(' · ');if(data.product.image){$('productImage').src=data.product.image;$('productImage').classList.remove('hidden')}else $('productImage').classList.add('hidden');}else $('productMeta').classList.add('hidden');
       $('resultSource').textContent=data.source||'HalalCheck analysis';$('sourceFoot').textContent=data.foot||'Source: Ingredients supplied by you';$('results').style.display='block';$('results').scrollIntoView({behavior:'smooth',block:'start'});
