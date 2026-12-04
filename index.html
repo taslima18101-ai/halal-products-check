@@ -70,9 +70,22 @@
     @media(max-width:620px){.guide-panel{padding:16px;margin:18px 0}.guide-list{grid-template-columns:1fr}.tier-legend{grid-template-columns:1fr}.guide-head h2{font-size:19px}}
     @media(prefers-reduced-motion:reduce){.halo,.product-card,.hero-characters .person{animation:none!important}}
 
-  </style>
+
+    .welcome-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(7,24,17,.58);backdrop-filter:blur(12px);animation:welcomeFade .55s ease both}
+    .welcome-card{position:relative;overflow:hidden;width:min(430px,100%);padding:34px 25px 26px;text-align:center;border:1px solid rgba(255,255,255,.7);border-radius:30px;background:linear-gradient(145deg,#fff 0%,#eef8f0 58%,#e1f1e7 100%);box-shadow:0 30px 100px rgba(0,0,0,.28);animation:welcomePop .7s cubic-bezier(.18,.9,.25,1.2) both;transform-style:preserve-3d}
+    .welcome-card:before,.welcome-card:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(69,164,111,.22),transparent 70%);pointer-events:none}.welcome-card:before{top:-80px;right:-55px}.welcome-card:after{bottom:-100px;left:-55px}
+    .welcome-mascot{position:relative;z-index:1;width:88px;height:88px;margin:0 auto 12px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(145deg,#d9f3e2,#fff);font-size:48px;box-shadow:inset 0 3px 10px #fff,0 12px 25px rgba(28,111,69,.16);animation:mascotFloat 2.8s ease-in-out infinite}
+    .welcome-card h2{position:relative;z-index:1;margin:5px 0 8px;color:#17583b;font-size:clamp(28px,7vw,38px);font-weight:900;letter-spacing:-1px}.welcome-card p{position:relative;z-index:1;margin:0 auto 21px;max-width:290px;color:#587365;font-size:13px;line-height:1.7}
+    .welcome-enter{position:relative;z-index:1;border:0;border-radius:999px;padding:13px 25px;background:linear-gradient(110deg,#155d3d,#39a66c);color:#fff;font-weight:800;box-shadow:0 10px 25px rgba(33,127,78,.28);cursor:pointer;transition:transform .2s,box-shadow .2s}.welcome-enter:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(33,127,78,.35)}
+    @keyframes welcomeFade{from{opacity:0}to{opacity:1}}@keyframes welcomePop{from{opacity:0;transform:translateY(25px) scale(.86) rotateX(12deg)}to{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}@keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+    @media(prefers-reduced-motion:reduce){.welcome-overlay,.welcome-card,.welcome-mascot{animation:none!important}}
+\n  </style>
 </head>
 <body>
+  <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card"><div class="welcome-mascot" aria-hidden="true">🌙</div><h2 id="welcomeTitle">Welcome dear!</h2><p>Welcome to Halal Products Check<br>Make informed choices with confidence.</p><button class="welcome-enter" id="welcomeEnter" type="button">Let's explore ✨</button></div>
+  </div>
+
   <header class="topbar">
     <div class="shell nav">
       <a class="brand" href="#top" aria-label="Halal Products Check home">
@@ -291,6 +304,9 @@
     async function startCamera(){if(!navigator.mediaDevices?.getUserMedia){toast(t('এই ব্রাউজারে ক্যামেরা ব্যবহার করা যাচ্ছে না।','Camera is unavailable in this browser.'));return;}if(!('BarcodeDetector'in window)){toast(t('লাইভ বারকোড স্ক্যান এই ব্রাউজারে নেই। ছবি আপলোড বা বারকোড লিখুন।','Live barcode scan is not supported here. Upload a photo or enter the barcode.'));return;}try{cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('video').srcObject=cameraStream;$('videoWrap').style.display='block';$('stopRow').classList.remove('hidden');await $('video').play();const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','itf']});const scan=async()=>{if(!cameraStream)return;try{if($('video').readyState>=2){const codes=await detector.detect($('video'));if(codes.length){const code=codes[0].rawValue;stopCamera();$('barcodeInput').value=code;lookupBarcode(code);return;}}}catch{}cameraTimer=setTimeout(scan,250);};scan();}catch(err){console.error(err);stopCamera();toast(t('ক্যামেরার অনুমতি দিন অথবা ছবি আপলোড করুন।','Allow camera access or upload a photo.'));}}
     function stopCamera(){if(cameraTimer)clearTimeout(cameraTimer);cameraTimer=null;if(cameraStream)cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;$('video').srcObject=null;$('videoWrap').style.display='none';$('stopRow').classList.add('hidden');}
     window.addEventListener('pagehide',stopCamera);
+
+    const welcomeOverlay=$('welcomeOverlay');
+    $('welcomeEnter').addEventListener('click',()=>{welcomeOverlay.style.animation='welcomeFade .3s ease reverse both';setTimeout(()=>welcomeOverlay.remove(),260);});
     showHistory();
   </script>
 </body>
