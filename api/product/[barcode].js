@@ -10,7 +10,7 @@ module.exports = async function handler(req, res) {
   }
 
   const barcode = String(req.query.barcode || '');
-  if (!/^\\d{8,14}$/.test(barcode)) {
+  if (!/^\d{8,14}$/.test(barcode)) {
     return res.status(400).json({ error: 'Invalid barcode' });
   }
 
